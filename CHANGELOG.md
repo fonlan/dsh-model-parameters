@@ -2,6 +2,16 @@
 
 兼容性一栏列出该版本支持的 DSH 宿主版本区间。
 
+## 0.2.3
+
+**兼容性**：dsh `^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.1 || ^0.2.1-rc.2 || ^0.2.1-rc.3 || ^0.2.1-rc.5 || ^0.2.2-rc.3 || ^0.3.0-rc.1` —— 已在 DSH Desktop `0.3.0-rc.1` 上验证（隔离 profile 冷启动通过）。
+
+**变更**
+- **行为迁移**：`dsh-host-webserver` 0.3.0 的 `WebRoute` 新增 `auth`（缺省 `'required'`），未声明的路由会在宿主鉴权层直接 503。本插件注册的 RPC 路由自带 Host/Origin 围栏、本就不依赖宿主 Peer，故显式声明 `auth: 'anonymous'` 保持 0.2.x 的等价行为。
+- 构建基线升到 `0.3.0-rc.1`；`dsh-llm-pi-ai` 把 `@earendil-works/pi-ai` 提到 `^1.9.0`，锁文件随之重解析。
+- `pnpm-workspace.yaml` 补齐 0.3.0-rc.1 cohort 与相关第三方新版本的 `minimumReleaseAgeExclude`，保证 CI 的 frozen install 通过。
+
+**验证**：`typecheck` / `build` / `test` 全部通过；隔离 profile 冷启动（真 `0.3.0-rc.1` 宿主）加载成功。
 ## 0.2.2
 
 **兼容性**：dsh `^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.1 || ^0.2.1-rc.2 || ^0.2.1-rc.3 || ^0.2.1-rc.5 || ^0.2.2-rc.3` —— 已在 DSH Desktop `0.2.2-rc.3` 上验证（隔离 profile 冷启动通过）。
