@@ -96,6 +96,14 @@ export function registerApiRoutes(ctx: Context, service: ModelParametersService)
     disposers.push(ctx.webServer.register({
       kind: 'prefix',
       path: `${API_PREFIX}/${name}`,
+      // dsh-host-webserver >= 0.3.0 admits a named route through the WebServer
+      // authorization seam before calling its handler, and an omitted policy
+      // means 'required' — a route reachable without a Peer would answer 401/503
+      // instead of running. This plugin owns its gate (the browser-trust fence
+      // above, mirroring dsh-client-connection's api-request-trust), as it did
+      // before that seam existed, so it declares the anonymous policy: 0.2.x
+      // webservers have no such field and ignore it.
+      auth: 'anonymous',
       handler: async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
         if (!fence(req)) {
           writeError(res, 'forbidden', 'forbidden', 403)
